@@ -1,0 +1,22 @@
+# UDP Client Side
+from socket import socket, AF_INET, SOCK_DGRAM
+
+# Define the server host and port
+SERVER_HOST = 'localhost'
+SERVER_PORT = 12000
+
+# Create the client socket
+client_socket = socket(AF_INET, SOCK_DGRAM)
+
+# Send a message to the server
+message = "Hello?"
+client_socket.sendto(message.encode(), (SERVER_HOST, SERVER_PORT))
+
+# Receive a response from the server
+data, server_addr = client_socket.recvfrom(2048)
+
+# Print the response
+print(f"From Server: {data.decode()}")
+
+# Close the client socket
+client_socket.close()
